@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>System zarządzania zadaniami</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .app {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 350px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        ul {
+            margin-top: 15px;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <h1>System zarządzania zadaniami</h1>
+    <p>
+        Prosty system informatyczny wspierający organizację pracy.
+        Projekt wykonany z wykorzystaniem Vibe Coding.
+    </p>
+
+    <input type="text" id="task" placeholder="Wpisz zadanie">
+    <button onclick="addTask()">Dodaj zadanie</button>
+
+    <ul id="list"></ul>
+</div>
+
+<script>
+    function addTask() {
+        const input = document.getElementById("task");
+        if (input.value === "") return;
+
+        const li = document.createElement("li");
+        li.textContent = input.value;
+        document.getElementById("list").appendChild(li);
+
+        input.value = "";
+    }
+</script>
+
+</body>
+</html>
